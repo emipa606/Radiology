@@ -23,9 +23,9 @@ internal class DialogSelectMultiple<T> : Window
         absorbInputAroundWindow = true;
     }
 
-    public string LabelSelected { get; set; }
-    public string LabelNotSelected { get; set; }
-    public int SelectedLimit { get; set; } = -1;
+    public string LabelSelected { get; init; }
+    public string LabelNotSelected { get; init; }
+    public int SelectedLimit { get; init; } = -1;
 
     public override Vector2 InitialSize => new(620f, 500f);
 

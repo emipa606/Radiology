@@ -5,7 +5,8 @@ namespace Radiology;
 
 public class MutationDef : HediffDef
 {
-    /// this decides whether all body part records with specified def are affected by mutation, or just one (ie two lungs vs one lung)
+    /// this decides whether all body part records with specified def are affected by mutation, or just one (ie two lungs vs
+    /// one lung)
     public readonly bool affectsAllParts = false;
 
     public readonly int beauty = 0;

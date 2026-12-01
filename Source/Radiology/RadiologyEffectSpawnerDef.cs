@@ -7,7 +7,7 @@ namespace Verse;
 public class RadiologyEffectSpawnerDef : Def
 {
     public List<RadiologyEffectSpawnerDef> alsoSpawn;
-    public FloatRange offset;
+    private FloatRange offset;
     public List<AutomaticSubEffect> subEffects;
 
     public static void Spawn(RadiologyEffectSpawnerDef effect, Map map, Vector3 position, float angle = 0f)
@@ -20,7 +20,7 @@ public class RadiologyEffectSpawnerDef : Def
         Spawn(effect, pawn.Map, pawn.ExactPosition(), angle);
     }
 
-    public void Spawn(Map map, Vector3 position, float angle)
+    private void Spawn(Map map, Vector3 position, float angle)
     {
         if (map == null)
         {

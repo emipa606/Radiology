@@ -11,7 +11,7 @@ namespace Radiology.Patch;
 [HarmonyPatch(typeof(SkillRecord), "CalculateTotallyDisabled", [])]
 public static class SkillRecord_CalculateTotallyDisabled
 {
-    private static void Postfix(ref bool __result, SkillRecord __instance, Pawn ___pawn)
+    public static void Postfix(ref bool __result, SkillRecord __instance, Pawn ___pawn)
     {
         foreach (var possibleMutation in ___pawn.health.hediffSet.hediffs.Where(hediff => hediff is MutationSetSkill))
         {

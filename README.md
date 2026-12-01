@@ -66,4 +66,4 @@ jessefjxm - ChineseSimplified translation
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/Radiology?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3263857887) | tags: body modifications
+[![Image](https://img.shields.io/github/v/release/emipa606/Radiology?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/3263857887) | body modifications

@@ -12,7 +12,7 @@ namespace Radiology.Patch;
 [HarmonyPatch(typeof(JobDriver_Vomit), "MakeNewToils", [])]
 public static class JobDriver_Vomit_MakeNewToils
 {
-    private static IEnumerable<Toil> Postfix(IEnumerable<Toil> list, JobDriver_Vomit __instance)
+    public static IEnumerable<Toil> Postfix(IEnumerable<Toil> list, JobDriver_Vomit __instance)
     {
         var mutations =
             (IEnumerable<MutationVomitItems>)__instance.pawn.health.hediffSet.hediffs.Where(hediff =>

@@ -12,7 +12,7 @@ namespace Radiology.Patch;
     [ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal, ArgumentType.Normal])]
 public static class Pawn_ApparelTracker_TryDrop
 {
-    private static bool Prefix(ref Apparel ap, out Apparel resultingAp, ref bool __result,
+    public static bool Prefix(ref Apparel ap, out Apparel resultingAp, ref bool __result,
         Pawn_ApparelTracker __instance)
     {
         resultingAp = null;

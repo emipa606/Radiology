@@ -11,7 +11,7 @@ namespace Radiology.Patch;
 [HarmonyPatch(typeof(ApparelUtility), nameof(ApparelUtility.HasPartsToWear), typeof(Pawn), typeof(ThingDef))]
 public static class ApparelUtility_HasPartsToWear
 {
-    private static bool Prefix(Pawn p, ThingDef apparel, ref bool __result)
+    public static bool Prefix(Pawn p, ThingDef apparel, ref bool __result)
     {
         if (apparel.thingClass.IsAssignableFrom(typeof(ApparelBodyPart)))
         {

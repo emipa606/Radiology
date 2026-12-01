@@ -10,25 +10,21 @@ public class JobDriver_TakeToChamber : JobDriver
     private const TargetIndex TakeeIndex = TargetIndex.A;
     private const TargetIndex ChamberIndex = TargetIndex.B;
 
-    private Pawn Takee => (Pawn)job.GetTarget(TargetIndex.A).Thing;
-    private Chamber Chamber => (Chamber)job.GetTarget(TargetIndex.B).Thing;
+    private Pawn Takee => (Pawn)job.GetTarget(TakeeIndex).Thing;
+    private Chamber Chamber => (Chamber)job.GetTarget(ChamberIndex).Thing;
 
     public override bool TryMakePreToilReservations(bool errorOnFailed)
     {
         Takee.ClearAllReservations();
-        if (pawn.Reserve(Takee, job, 1, -1, null, errorOnFailed))
-        {
-            return pawn.Reserve(Chamber, job, 1, -1, null, errorOnFailed);
-        }
-
-        return false;
+        return pawn.Reserve(Takee, job, 1, -1, null, errorOnFailed) &&
+               pawn.Reserve(Chamber, job, 1, -1, null, errorOnFailed);
     }
 
     protected override IEnumerable<Toil> MakeNewToils()
     {
-        this.FailOnDestroyedOrNull(TargetIndex.A);
-        this.FailOnDestroyedOrNull(TargetIndex.B);
-        this.FailOnAggroMentalStateAndHostile(TargetIndex.A);
+        this.FailOnDestroyedOrNull(TakeeIndex);
+        this.FailOnDestroyedOrNull(ChamberIndex);
+        this.FailOnAggroMentalStateAndHostile(TakeeIndex);
 
         // Fail if chamber is no longer valid
         this.FailOn(() =>
@@ -51,11 +47,11 @@ public class JobDriver_TakeToChamber : JobDriver
         });
 
         // Go to the takee
-        var goToTakee = Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.ClosestTouch)
-            .FailOnDespawnedNullOrForbidden(TargetIndex.A)
-            .FailOnDespawnedNullOrForbidden(TargetIndex.B)
+        var goToTakee = Toils_Goto.GotoThing(TakeeIndex, PathEndMode.ClosestTouch)
+            .FailOnDespawnedNullOrForbidden(TakeeIndex)
+            .FailOnDespawnedNullOrForbidden(ChamberIndex)
             .FailOn(() => !pawn.CanReach(Chamber, PathEndMode.InteractionCell, Danger.Deadly))
-            .FailOnSomeonePhysicallyInteracting(TargetIndex.A);
+            .FailOnSomeonePhysicallyInteracting(TakeeIndex);
 
         // If already carrying, skip to going to chamber
         yield return Toils_Jump.JumpIf(goToTakee, () => pawn.IsCarryingPawn(Takee));
@@ -63,11 +59,11 @@ public class JobDriver_TakeToChamber : JobDriver
         yield return goToTakee;
 
         // Pick up the takee
-        var startCarrying = Toils_Haul.StartCarryThing(TargetIndex.A);
+        var startCarrying = Toils_Haul.StartCarryThing(TakeeIndex);
         yield return startCarrying;
 
         // Go to the chamber
-        var goToChamber = Toils_Goto.GotoThing(TargetIndex.B, PathEndMode.InteractionCell)
+        var goToChamber = Toils_Goto.GotoThing(ChamberIndex, PathEndMode.InteractionCell)
             .FailOn(() => !pawn.IsCarryingPawn(Takee));
 
         yield return goToChamber;

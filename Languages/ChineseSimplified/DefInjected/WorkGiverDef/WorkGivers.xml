@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <RadiologyIrradiate.label>被辐射于</RadiologyIrradiate.label>
   <RadiologyIrradiate.verb>被辐射于</RadiologyIrradiate.verb>
@@ -12,4 +12,9 @@
   <!-- EN: deliver prisoner to -->
   <!-- EN: delivering -->
   <!-- EN: deliver -->
+  <!-- EN: carry to chamber -->
+  <WorkGiverRadiologyTakeToChamber.label>运送至检查室</WorkGiverRadiologyTakeToChamber.label>
+  <!-- EN: carrying to chamber -->
+  <WorkGiverRadiologyTakeToChamber.gerund>运送至检查室</WorkGiverRadiologyTakeToChamber.gerund>
+  <WorkGiverRadiologyTakeToChamber.verb>运送至检查室</WorkGiverRadiologyTakeToChamber.verb>
 </LanguageData>

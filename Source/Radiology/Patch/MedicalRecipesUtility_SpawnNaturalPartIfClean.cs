@@ -6,9 +6,9 @@ using Verse;
 namespace Radiology.Patch;
 
 [HarmonyPatch(typeof(MedicalRecipesUtility), nameof(MedicalRecipesUtility.SpawnNaturalPartIfClean))]
-internal class MedicalRecipesUtility_SpawnNaturalPartIfClean
+internal static class MedicalRecipesUtility_SpawnNaturalPartIfClean
 {
-    private static bool Prefix(ref Thing __result, Pawn pawn, BodyPartRecord part, IntVec3 pos, Map map)
+    public static bool Prefix(ref Thing __result, Pawn pawn, BodyPartRecord part, IntVec3 pos, Map map)
     {
         if (!MedicalRecipesUtility_IsCleanAndDroppable.HasAnyMutations(pawn, part))
         {

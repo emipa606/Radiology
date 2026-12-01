@@ -12,4 +12,10 @@
   <WorkGiverRadiologyIrradiatePrisoner.gerund>delivering</WorkGiverRadiologyIrradiatePrisoner.gerund>
   <!-- EN: deliver -->
   <WorkGiverRadiologyIrradiatePrisoner.verb>deliver</WorkGiverRadiologyIrradiatePrisoner.verb>
+  <!-- EN: carry to chamber -->
+  <WorkGiverRadiologyTakeToChamber.label>carry to chamber</WorkGiverRadiologyTakeToChamber.label>
+  <!-- EN: carrying to chamber -->
+  <WorkGiverRadiologyTakeToChamber.gerund>carrying to chamber</WorkGiverRadiologyTakeToChamber.gerund>
+  <!-- EN: carry to chamber -->
+  <WorkGiverRadiologyTakeToChamber.verb>carry to chamber</WorkGiverRadiologyTakeToChamber.verb>
 </LanguageData>

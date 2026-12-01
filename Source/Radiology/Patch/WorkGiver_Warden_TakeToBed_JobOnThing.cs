@@ -12,7 +12,7 @@ namespace Radiology.Patch;
     typeof(Thing), typeof(bool))]
 public static class WorkGiver_Warden_TakeToBed_JobOnThing
 {
-    private static bool Prefix(Thing t, bool forced, ref Job __result)
+    public static bool Prefix(Thing t, bool forced, ref Job __result)
     {
         if (t is not Pawn prisoner)
         {

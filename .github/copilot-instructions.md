@@ -1,42 +1,62 @@
-# GitHub Copilot Instructions for RimWorld Mod: Radiology (Continued)
+# GitHub Copilot Instructions for Radiology (Continued) RimWorld Mod
 
 ## Mod Overview and Purpose
 
-Radiology (Continued) is a modification for the game RimWorld that introduces a system for exposing colonists and prisoners to harmful radiation, potentially resulting in either beneficial mutations or harmful effects such as burns and cancer. The mod enhances gameplay by allowing players to invest in research and construction to harness the potential of radiation for managing or enhancing their colonists.
+Radiology (Continued) is an update to the AUTOMATICs mod for RimWorld. This mod adds the ability to bombard your colonists and prisoners with harmful radiation, potentially resulting in amazing mutations, burns, or cancer. The functionality is accessible through a new research tree tab and new architect tab for researched buildings.
 
 ## Key Features and Systems
 
-- **Research Integration**: Access new functionalities through a dedicated research tree tab.
-- **Architect Tab Additions**: Build specialized structures such as the Chamber and Irradiator for conducting radiation experiments.
-- **Radiation Management**: Use filters to modify radiation types and blockers to select target body parts.
-- **Mutation Mechanics**: Experience a range of mutations affecting colonists, including skill alterations and regeneration abilities.
-- **Comprehensive Support**: Features are designed to seamlessly integrate into existing saves and support both addition and removal.
+### Research and UI
+- **Research Tree Tab**: New research tab for accessing Radiology functionality.
+- **Architect Tab**: New architect tab for placing researched buildings.
+
+### Building and Irradiation Process
+- **Chamber Building**: A platform for standing on.
+- **Irradiator**: A building that faces the Chamber.
+- **UI for Chamber**: Assigning colonists to the Chamber.
+- **Continuous Irradiation**: Colonists and prisoners performing the irradiation job remain assigned after each 60-tick pulse. Eligibility checks still stop treatment when power, health, or assignment requirements are not met.
+
+### Filters and Blockers
+- **Filters**: Adjust the kind of radiation (normal, rare, burn).
+- **Blockers**: Select which body parts to irradiate.
+
+### Safety
+- **Safe for Add/Remove**: Can be safely added or removed from a save file without corruption.
 
 ## Coding Patterns and Conventions
 
-- **Naming Conventions**: Use PascalCase for classes and methods, camelCase for local variables, and constants in ALL_CAPS.
-- **Documentation**: Ensure every class and significant method is well-documented to describe functionality and parameters.
-- **Code Structure**: Keep related functionalities grouped in namespaces, reflecting game systems like mutations and radiation handling.
+### C# Code Organization
+- **Source Files**: Located in the `Source/Radiology` directory.
+- **Classes and Methods**: Follow standard C# naming conventions.
+- **Harmony Patching**: Extensively used for modding, with patches organized in specific files.
 
-## XML Integration
-
-- **Definition Files**: Use XML to define game objects, recipes, and categories, ensuring clear links between objects and their in-game representations.
-  - Examples include `ThingDef` in Buildings.xml and `HediffDef` in MutationsBlink.xml.
-- **Modular Design**: Organize XML files for specific purposes like buildings, hediffs, and designations to facilitate updates and maintenance.
+### XML Integration
+- **Defs Files**: Located in the `Defs` directory.
+- **XML Structure**: Follows RimWorld's XML structure for defining buildings, hediffs, recipes, and effects.
 
 ## Harmony Patching
 
-- **Harmony Library**: Utilize the Harmony library for method patching to modify existing game behaviors without altering core game files.
-- **Patch Targeting**: Carefully select methods for Prefix, Postfix, and Transpiler patches to ensure they align with mod functionality.
+Radiology (Continued) heavily relies on Harmony patching for modding. Key areas include:
+- **Building Behavior**: Patches for building interactions and behaviors.
+- **Colonist Effects**: Patches for applying radiation effects on colonists.
+- **Game Mechanics**: Patches for modifying game mechanics related to mutations and cancer.
 
 ## Suggestions for Copilot
 
-- **Autocomplete Definitions**: Assist in autocompleting XML tags and attributes, consistent with RimWorld's modding framework.
-- **Harmony Insights**: Suggest appropriate methods and locations for patches within game assemblies, minimizing conflict risks.
-- **Template Generation**: Provide templates for common modding patterns, such as new building or hediff definitions, reducing initial setup time.
-- **Consistent Refactoring**: Identify opportunities for code standardization across the project, ensuring a cohesive coding style.
+### C# Code
+- **Harmony Patching**: Use Copilot to generate Harmony patches for specific modding tasks.
+- **Building Logic**: Assist with adding new building behaviors and interactions.
+- **Colonist Effects**: Help with implementing radiation effects on colonists.
 
-By following these instructions and utilizing GitHub Copilot effectively, mod developers can enhance their productivity and maintain high-quality code within the Radiology mod project for RimWorld.
+### XML Integration
+- **Defs Creation**: Use Copilot to generate XML definitions for new buildings, hediffs, and recipes.
+- **Modification**: Assist with modifying existing XML files to add or change features.
+
+### General
+- **Mod Integration**: Assist with integrating Radiology (Continued) with other mods.
+- **Documentation**: Help with updating documentation and README files with new features and changes.
+
+By following these guidelines, developers can effectively utilize GitHub Copilot to enhance the Radiology (Continued) mod, ensuring consistency and efficiency in both C# and XML coding.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -47,7 +67,17 @@ By following these instructions and utilizing GitHub Copilot effectively, mod de
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
 
 
+## Temporary files
+
+- Do not create temporary files, build output, test artifacts, or Copilot session
+  folders inside the mod root.
+- Store temporary artifacts under `%USERPROFILE%\CopilotTemp\[modname]`.
+- Direct build and test output there as well, without changing project settings.
+- Clean up task-specific temporary artifacts when finished.
+
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
 

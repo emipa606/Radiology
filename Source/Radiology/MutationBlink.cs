@@ -8,7 +8,7 @@ namespace Radiology;
 
 public class MutationBlink : Mutation<MutationBlinkDef>
 {
-    public int cooldown;
+    private int cooldown;
 
     public override void Tick()
     {

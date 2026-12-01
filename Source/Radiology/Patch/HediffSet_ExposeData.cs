@@ -10,7 +10,7 @@ namespace Radiology.Patch;
 [HarmonyPatch(typeof(HediffSet), nameof(HediffSet.ExposeData), [])]
 public static class HediffSet_ExposeData
 {
-    private static void Postfix(HediffSet __instance)
+    public static void Postfix(HediffSet __instance)
     {
         if (Scribe.mode != LoadSaveMode.ResolvingCrossRefs)
         {

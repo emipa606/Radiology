@@ -6,7 +6,7 @@ public class CancerCompCapacityOffset : CancerComp<CancerCompCapacityOffsetDef>
 {
     public override object[] DescriptionArgs => [def.capacity.label, (int)(-Offset * 100)];
 
-    public float Offset => def.offset * cancer.Severity;
+    private float Offset => def.offset * cancer.Severity;
 
     public override void Update(int passed)
     {

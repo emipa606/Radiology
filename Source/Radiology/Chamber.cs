@@ -294,7 +294,6 @@ public class Chamber : Building, ISelectMultiple<Pawn>, IRadiationReciever
             defaultLabel = "ChamberTestRunLabel".Translate(),
             defaultDesc = "ChamberTestRunDesc".Translate(),
             icon = ContentFinder<Texture2D>.Get("Radiology/Icons/TestRun"),
-            //disabled = ticksCooldown > 0,
             Disabled = ticksCooldown > 0,
             action = delegate { Irradiate(null, 60); },
             hotKey = KeyBindingDefOf.Misc3

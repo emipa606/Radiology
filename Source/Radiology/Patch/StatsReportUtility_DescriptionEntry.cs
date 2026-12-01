@@ -7,9 +7,9 @@ using Verse;
 namespace Radiology.Patch;
 
 [HarmonyPatch(typeof(StatsReportUtility), "DescriptionEntry", typeof(Thing))]
-internal class StatsReportUtility_DescriptionEntry
+internal static class StatsReportUtility_DescriptionEntry
 {
-    private static StatDrawEntry Postfix(StatDrawEntry entry, Thing thing)
+    public static StatDrawEntry Postfix(StatDrawEntry entry, Thing thing)
     {
         if (thing is not ThingWithComps t)
         {

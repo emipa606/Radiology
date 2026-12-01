@@ -24,14 +24,10 @@ public static class CompAffectedByFacilities_CanPotentiallyLinkTo_Static
         return null;
     }
 
-    private static void Postfix(ref ThingDef facilityDef, ref IntVec3 facilityPos, ref Rot4 facilityRot,
+    public static void Postfix(ref ThingDef facilityDef, ref IntVec3 facilityPos, ref Rot4 facilityRot,
         ref ThingDef myDef, ref IntVec3 myPos, ref Rot4 myRot, ref bool __result)
     {
-        var self = getCompProperties(facilityDef);
-        if (self == null)
-        {
-            self = getCompProperties(myDef);
-        }
+        var self = getCompProperties(facilityDef) ?? getCompProperties(myDef);
 
         if (self == null)
         {

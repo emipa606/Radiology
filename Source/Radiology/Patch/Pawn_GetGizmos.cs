@@ -11,7 +11,7 @@ namespace Radiology.Patch;
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos), [])]
 public static class Pawn_GetGizmos
 {
-    private static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> list, Pawn __instance)
+    public static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> list, Pawn __instance)
     {
         foreach (var v in list)
         {

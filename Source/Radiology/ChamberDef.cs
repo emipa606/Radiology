@@ -9,30 +9,29 @@ public class ChamberDef : ThingDef
     public RadiologyEffectSpawnerDef burnEffect;
     public FloatRange burnThreshold;
 
-    private Dictionary<BodyPartDef, float> cachedPartsMap;
     public FloatRange mutateThreshold;
 
     private Dictionary<BodyPartDef, float> PartsMap
     {
         get
         {
-            if (cachedPartsMap != null)
+            if (field != null)
             {
-                return cachedPartsMap;
+                return field;
             }
 
-            cachedPartsMap = new Dictionary<BodyPartDef, float>();
+            field = new Dictionary<BodyPartDef, float>();
             if (bodyParts == null)
             {
-                return cachedPartsMap;
+                return field;
             }
 
             foreach (var x in bodyParts)
             {
-                cachedPartsMap[x.part] = x.part.hitPoints;
+                field[x.part] = x.part.hitPoints;
             }
 
-            return cachedPartsMap;
+            return field;
         }
     }
 

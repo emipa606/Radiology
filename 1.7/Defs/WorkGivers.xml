@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <WorkGiverDef>
+    <defName>RadiologyIrradiate</defName>
+    <label>get irradiated in</label>
+    <giverClass>Radiology.WorkGiverIrradiate</giverClass>
+    <workType>BasicWorker</workType>
+    <verb>get irradiated in</verb>
+    <gerund>getting irradiated in</gerund>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>WorkGiverRadiologyIrradiatePrisoner</defName>
+    <label>deliver prisoner to</label>
+    <giverClass>Radiology.WorkGiverIrradiatePrisoner</giverClass>
+    <workType>Warden</workType>
+    <verb>deliver</verb>
+    <gerund>delivering</gerund>
+  </WorkGiverDef>
+  <WorkGiverDef>
+    <defName>WorkGiverRadiologyTakeToChamber</defName>
+    <label>carry to chamber</label>
+    <giverClass>Radiology.WorkGiverTakeToChamber</giverClass>
+    <workType>Doctor</workType>
+    <verb>carry to chamber</verb>
+    <gerund>carrying to chamber</gerund>
+    <priorityInType>75</priorityInType>
+  </WorkGiverDef>
+</Defs>

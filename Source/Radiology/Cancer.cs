@@ -65,7 +65,7 @@ public class Cancer : Mutation
                         args == null ? comp.def.description : string.Format(comp.def.description, args));
                     if (isDead)
                     {
-                        if (actualCompsMap.Contains(comp.def))
+                        if (actualCompsMap != null && actualCompsMap.Contains(comp.def))
                         {
                             actualCompsMap.Remove(comp.def);
                         }
@@ -87,7 +87,7 @@ public class Cancer : Mutation
             {
                 foreach (var comp in actualComps)
                 {
-                    if (!actualCompsMap.Contains(comp.def))
+                    if (actualCompsMap != null && !actualCompsMap.Contains(comp.def))
                     {
                         continue;
                     }

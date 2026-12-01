@@ -2,7 +2,7 @@
 
 namespace Radiology;
 
-public class MathHelper
+public static class MathHelper
 {
     public static bool IsSameSign(int a, int b)
     {

@@ -29,7 +29,7 @@ public static class HelperPowerNet
                 return;
             }
 
-            if (AvailablePower(powerNet) < amount)
+            if (powerNet.AvailablePower() < amount)
             {
                 return;
             }

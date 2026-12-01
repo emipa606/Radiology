@@ -7,20 +7,17 @@ namespace Radiology;
 
 public static class RadiationHelper
 {
-    private static List<MutationDef> allMutations;
-
-    public static List<MutationDef> Mutations
+    private static List<MutationDef> Mutations
     {
         get
         {
-            if (allMutations != null)
+            if (field != null)
             {
-                return allMutations;
+                return field;
             }
 
-            allMutations = [];
-            allMutations.AddRange(GenDefDatabase.GetAllDefsInDatabaseForDef(typeof(MutationDef)).Cast<MutationDef>());
-            return allMutations;
+            field = [.. GenDefDatabase.GetAllDefsInDatabaseForDef(typeof(MutationDef)).Cast<MutationDef>()];
+            return field;
         }
     }
 

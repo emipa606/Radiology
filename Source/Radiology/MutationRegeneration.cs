@@ -7,7 +7,7 @@ public class MutationRegeneration : Mutation<MutationRegenerationDef>
 {
     private static readonly HediffDef Shredded = HediffDef.Named("Shredded");
 
-    public bool RegenerateInjury()
+    private bool RegenerateInjury()
     {
         var permanentInjuries = pawn.health.hediffSet.hediffs.OfType<Hediff_Injury>()
             .Where(x => x.IsPermanent() && x.Part != null);
@@ -20,14 +20,14 @@ public class MutationRegeneration : Mutation<MutationRegenerationDef>
         }
 
         hediffComp_GetsPermanent.IsPermanent = false;
-        injury.Severity = injury.Part.def.hitPoints - 1;
+        injury?.Severity = injury.Part.def.hitPoints - 1;
         pawn.health.hediffSet.DirtyCache();
 
         RadiologyEffectSpawnerDef.Spawn(def.effectRegeneration, pawn);
         return true;
     }
 
-    public void RegenerateBodyPart()
+    private void RegenerateBodyPart()
     {
         var injured = pawn.health.hediffSet.GetInjuredParts();
         var missing = pawn.health.hediffSet.GetMissingPartsCommonAncestors();

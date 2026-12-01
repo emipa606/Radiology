@@ -23,7 +23,6 @@ internal class JobDriverIrradiate : JobDriver, IPrisonerAllowedJob
     {
         this.FailOnDespawnedNullOrForbidden(TargetIndex.A);
         this.FailOn(() => Chamber.CanIrradiateNow(pawn) != null);
-        //           AddFinishAction(delegate () { if (pawn.IsPrisoner) pawn.SetForbidden(false); });
 
         yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.InteractionCell)
             .FailOnDespawnedOrNull(TargetIndex.A);
@@ -42,7 +41,6 @@ internal class JobDriverIrradiate : JobDriver, IPrisonerAllowedJob
             }
 
             Chamber.Irradiate(work.actor, 60);
-            Chamber.Unselect(work.actor);
         };
         yield return work;
     }

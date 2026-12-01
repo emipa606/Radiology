@@ -22,13 +22,8 @@ internal class MoteRadiation : MoteThrown
     {
         var result = exactPosition + (velocity * deltaTime);
 
-        if (isHorizontal && !MathHelper.IsSameSign(exactPosition.x - deathLocation, result.x - deathLocation))
-        {
-            Kill();
-            return result;
-        }
-
-        if (!isHorizontal && !MathHelper.IsSameSign(exactPosition.z - deathLocation, result.z - deathLocation))
+        if (isHorizontal && !MathHelper.IsSameSign(exactPosition.x - deathLocation, result.x - deathLocation) ||
+            !isHorizontal && !MathHelper.IsSameSign(exactPosition.z - deathLocation, result.z - deathLocation))
         {
             Kill();
             return result;

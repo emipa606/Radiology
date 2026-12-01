@@ -6,9 +6,9 @@ using Verse;
 namespace Radiology.Patch;
 
 [HarmonyPatch(typeof(MedicalRecipesUtility), nameof(MedicalRecipesUtility.IsCleanAndDroppable))]
-internal class MedicalRecipesUtility_IsCleanAndDroppable
+internal static class MedicalRecipesUtility_IsCleanAndDroppable
 {
-    private static bool Prefix(ref bool __result, Pawn pawn, BodyPartRecord part)
+    public static bool Prefix(ref bool __result, Pawn pawn, BodyPartRecord part)
     {
         if (pawn.Dead || pawn.RaceProps.Animal || !HasAnyMutations(pawn, part) ||
             !Radiology.bodyPartItems.ContainsKey(part.def))

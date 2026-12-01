@@ -21,7 +21,7 @@ public class Recipe_InstallMutatedBodyPart : Recipe_Surgery
         return bodyPartDef == null ? null : DefDatabase<ThingDef>.GetNamedSilentFail($"Mutated{bodyPartDef.defName}");
     }
 
-    private Thing FindMutatedPartOnMap(ThingDef expectedDef, Pawn billDoer, Map map)
+    private static Thing FindMutatedPartOnMap(ThingDef expectedDef, Pawn billDoer, Map map)
     {
         if (expectedDef == null || map == null)
         {
@@ -47,7 +47,8 @@ public class Recipe_InstallMutatedBodyPart : Recipe_Surgery
 
         var expectedDef = ExpectedMutatedPartDef();
         var hasItem = FindMutatedPartOnMap(expectedDef, null, pawn.MapHeld) != null;
-        Info($"AvailableReport pawn={pawn.LabelShortCap} recipe={recipe.defName} expected={expectedDef?.defName ?? "null"} hasItem={hasItem}");
+        Info(
+            $"AvailableReport pawn={pawn.LabelShortCap} recipe={recipe.defName} expected={expectedDef?.defName ?? "null"} hasItem={hasItem}");
 
         return hasItem ? AcceptanceReport.WasAccepted : false;
     }
@@ -110,13 +111,13 @@ public class Recipe_InstallMutatedBodyPart : Recipe_Surgery
             pawn.health.AddHediff(hediff, target);
         }
 
-        if (mutatedThing.stackCount > 1)
+        if (mutatedThing is { stackCount: > 1 })
         {
             mutatedThing.SplitOff(1).Destroy();
         }
         else
         {
-            mutatedThing.Destroy();
+            mutatedThing?.Destroy();
         }
     }
 

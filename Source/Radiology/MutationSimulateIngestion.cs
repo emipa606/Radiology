@@ -36,7 +36,6 @@ public class MutationSimulateIngestion : Mutation<MutationSimulateIngestionDef>
         for (var index = 0; index < def.outcomeDoers.Count; index++)
         {
             var ingestionOutcomeDoer = def.outcomeDoers[index];
-            //ingestionOutcomeDoer.DoIngestionOutcome(pawn, null);
             ingestionOutcomeDoer.DoIngestionOutcome(pawn, null, 1);
         }
     }

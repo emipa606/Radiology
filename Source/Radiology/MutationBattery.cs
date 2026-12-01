@@ -69,6 +69,11 @@ public class MutationBattery : MutationCapacityModifier<MutationBatteryDef>
         power.PowerNet.Drain(amount);
         charge += amount * def.efficiency;
 
+        if (building == null)
+        {
+            return;
+        }
+
         RadiologyEffectSpawnerDef.Spawn(def.effectDraining, pawn.Map, pawn.TrueCenter(),
             (building.Position - pawn.Position).AngleFlat);
         RadiologyEffectSpawnerDef.Spawn(def.effectDrained, pawn.Map, building.RandomPointNearTrueCenter(),

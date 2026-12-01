@@ -8,7 +8,9 @@ namespace Radiology;
 public class RoomRoleWorker_RadiologyChamber : RoomRoleWorker
 {
     private readonly HashSet<Type> applicableTypes =
-        [..new[] { typeof(Chamber), typeof(CompIrradiator), typeof(CompFilter), typeof(CompBlocker) }];
+    [
+        typeof(Chamber), typeof(CompIrradiator), typeof(CompFilter), typeof(CompBlocker)
+    ];
 
     public override float GetScore(Room room)
     {

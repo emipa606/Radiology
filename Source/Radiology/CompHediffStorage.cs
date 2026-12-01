@@ -70,12 +70,16 @@ public class CompHediffStorage : ThingComp, IDefHyperlinkLister
         var mutationDef = DefDatabase<MutationDef>.AllDefs
             .Where(x => x.affectedParts != null && x.affectedParts.Contains(part)).RandomElementWithFallback();
 
-        var hediff = (Hediff)Activator.CreateInstance(mutationDef.hediffClass);
-        hediff.def = mutationDef;
-        hediff.loadID = Find.UniqueIDsManager.GetNextHediffID();
-        hediff.PostMake();
+        if (mutationDef?.hediffClass != null)
+        {
+            var hediff = (Hediff)Activator.CreateInstance(mutationDef.hediffClass);
+            hediff?.def = mutationDef;
+            hediff?.loadID = Find.UniqueIDsManager.GetNextHediffID();
+            hediff?.PostMake();
 
-        hediffs.Add(hediff);
+            hediffs.Add(hediff);
+        }
+
         parts.Add(part);
     }
 }

@@ -14,7 +14,7 @@ public class MutationBloodHealerDef : MutationDef
         RegenerateInjury(pawn, totalDamageDealt * 0.25f);
     }
 
-    public void RegenerateInjury(Pawn pawn, float amount)
+    private void RegenerateInjury(Pawn pawn, float amount)
     {
         var injuries = pawn.health.hediffSet.hediffs.OfType<Hediff_Injury>()
             .Where(x => x.Severity > 0 && x.Part != null);
@@ -25,10 +25,7 @@ public class MutationBloodHealerDef : MutationDef
         }
 
         var hediffComp_GetsPermanent = injury.TryGetComp<HediffComp_GetsPermanent>();
-        if (hediffComp_GetsPermanent != null)
-        {
-            hediffComp_GetsPermanent.IsPermanent = false;
-        }
+        hediffComp_GetsPermanent?.IsPermanent = false;
 
         injury.Severity = Mathf.Max(injury.Severity - amount);
         pawn.health.hediffSet.DirtyCache();

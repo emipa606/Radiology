@@ -10,7 +10,6 @@ public class CompOrganicGlower : CompGlower
 
     private void Register(Map map)
     {
-        //map.mapDrawer.MapMeshDirty(parent.Position, MapMeshFlag.Things);
         map.mapDrawer.MapMeshDirty(parent.Position, MapMeshFlagDefOf.Things);
         map.glowGrid.RegisterGlower(this);
     }
@@ -20,13 +19,11 @@ public class CompOrganicGlower : CompGlower
         map.glowGrid.DeRegisterGlower(this);
         if (parent != null)
         {
-            //map.mapDrawer.MapMeshDirty(parent.Position, MapMeshFlag.Things);
             map.mapDrawer.MapMeshDirty(parent.Position, MapMeshFlagDefOf.Things);
         }
 
         if (parent != null)
         {
-            //map.glowGrid.MarkGlowGridDirty(parent.Position);
             map.glowGrid.DirtyCell(parent.Position);
         }
     }
@@ -62,7 +59,6 @@ public class CompOrganicGlower : CompGlower
             return;
         }
 
-        //map.glowGrid.MarkGlowGridDirty(parent.Position);
         map.glowGrid.DirtyCell(parent.Position);
 
         previousPosition = parent.Position;

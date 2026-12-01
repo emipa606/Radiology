@@ -8,7 +8,7 @@ namespace Radiology.Patch;
     typeof(Thing), typeof(bool))]
 public static class WorkGiver_RescueDowned_HasJobOnThing
 {
-    private static bool Prefix(Thing t, ref bool __result)
+    public static bool Prefix(Thing t, ref bool __result)
     {
         if (t is not Pawn downedPawn || !downedPawn.Downed)
         {

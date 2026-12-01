@@ -4,4 +4,6 @@
   <RadiologyIrradiate.reportString>getting irradiated.</RadiologyIrradiate.reportString>
   <!-- EN: delivering TargetA to irradiation chamber. -->
   <RadiologyIrradiatePrisoner.reportString>delivering TargetA to irradiation chamber.</RadiologyIrradiatePrisoner.reportString>
+  <!-- EN: carrying TargetA to irradiation chamber. -->
+  <RadiologyTakeToChamber.reportString>carrying TargetA to irradiation chamber.</RadiologyTakeToChamber.reportString>
 </LanguageData>

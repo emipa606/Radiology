@@ -86,7 +86,7 @@ public static class PatchDefGeneratorGenerateImpliedDefs_PreResolve
                 //var mutatedPart = new IngredientCount();
                 //mutatedPart.filter.SetAllow(def, true);
                 //recipe.ingredients.Add(mutatedPart);
-                recipeUsers = [..installHeart.recipeUsers],
+                recipeUsers = [.. installHeart.recipeUsers],
                 appliedOnFixedBodyParts = [part],
                 skillRequirements = [new SkillRequirement { minLevel = 8, skill = SkillDefOf.Medicine }]
             };

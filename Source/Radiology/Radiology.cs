@@ -8,10 +8,10 @@ namespace Radiology;
 
 public class Radiology : Mod
 {
-    public static readonly Harmony harmony = new Harmony("com.github.automatic1111.radiology");
+    public static readonly Harmony harmony = new("com.github.automatic1111.radiology");
     public static ModContentPack modContentPack;
-    public static readonly Dictionary<BodyPartDef, ThingDef> bodyPartItems = new Dictionary<BodyPartDef, ThingDef>();
-    public static readonly Dictionary<ThingDef, BodyPartDef> itemBodyParts = new Dictionary<ThingDef, BodyPartDef>();
+    public static readonly Dictionary<BodyPartDef, ThingDef> bodyPartItems = new();
+    public static readonly Dictionary<ThingDef, BodyPartDef> itemBodyParts = new();
 
     public Radiology(ModContentPack pack) : base(pack)
     {
